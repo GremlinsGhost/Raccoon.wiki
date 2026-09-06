@@ -51,11 +51,12 @@ WaylandCore/connection.py hoitaa tän täl hetkel (sry jos oon siirtän hehe)
  * `event_loop()` pyörittää viesti liikennet
 
 
-Jotakuinkin 
+Jotakuinkin se menee näin
 
-<img width="600" height="800" alt="20260907_012748" src="https://github.com/user-attachments/assets/6e60a0d2-79cd-45e8-bc35-905e861a121b" />
+<img width="600" height="800" alt="20260907_012748" src="https://github.com/user-attachments/assets/6e60a0d2-79cd-45e8-bc35-905e861a121b" /> 
 
-
+Eli: 
+Yhteys> sync > registry > globaalit objectit > bindaus > pinta > puskuri (buffer) + shm > attach > commit > event loop
 
 
 
