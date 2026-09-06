@@ -12,13 +12,9 @@ Noita objekteja löytyy heijän sivuiltaan myös [tästä linkistä](https://way
 
 #### Eli : 
 
-Client:
+Client: Raccoon. Piirtää ite ikkunan sisälöön
 
-Raccoon. Piirtää ite ikkunan sisälöön
-
-Compositor (komposiitti):
-
-Näyttöpalvelin joka kerää kaikkien clienttien puskurit (buffer), yhdistää ne ja näyttää ruudul. Hallitsee myös ikkunoitten sijoittelua, kokoa ja syötteitä.
+Compositor (komposiitti): Näyttöpalvelin joka kerää kaikkien clienttien puskurit (buffer), yhdistää ne ja näyttää ruudul. Hallitsee myös ikkunoitten sijoittelua, kokoa ja syötteitä.
 
 
 | Objekti  | selitys | mite käytän |
@@ -51,7 +47,7 @@ WaylandCore/connection.py hoitaa tän täl hetkel (sry jos oon siirtän hehe)
  * `event_loop()` pyörittää viesti liikennet
 
 
-Jotakuinkin se menee näin
+Laajemmin se menee näin
 
 <img width="600" height="800" alt="20260907_012748" src="https://github.com/user-attachments/assets/6e60a0d2-79cd-45e8-bc35-905e861a121b" /> 
 
