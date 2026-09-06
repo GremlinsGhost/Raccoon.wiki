@@ -54,6 +54,47 @@ Laajemmin se menee näin
 Eli: 
 Yhteys> sync > registry > globaalit objectit > bindaus > pinta > puskuri (buffer) + shm > attach > commit > event loop
 
+### 1 Yhteys
+
+```pythom
+import socket
+sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+sock.connect("/run/user/1000/wayland-0")  # UID vaihtelee
+```
+### 2 Sync
+
+```pythom
+import struct
+# object_id=1, opcode=0, length=12 (header 8 + payload 4)
+msg = struct.pack("IHHI", 1, 0, 12, 2)  
+sock.send(msg)
+```
 
 
+### 3 Registy
+
+```pythom
+# object_id=1, opcode=1 (get_registry), new_id=3
+msg = struct.pack("IHHI", 1, 1, 12, 3)
+sock.send(msg)
+```
  
+### 4 globaalit objectit
+
+```pythom
+def parse_global(payload):
+    name = struct.unpack("I", payload[:4])[0]
+    
+    # LUE 4 TAVUA (ei yhtä!)  
+    interface_len = struct.unpack("I", payload[4:8])[0]
+    interface = payload[8:8+interface_len].decode('utf-8')
+    
+    # Hypätään nullin yli ja padataan 4-tavuun
+    offset = 8 + interface_len + 1
+    while offset % 4 != 0:
+        offset += 1
+    version = struct.unpack("I", payload[offset:offset+4])[0]
+    
+    return name, interface, version
+# Tulos: esim. (2, "wl_compositor", 4)
+```
