@@ -63,7 +63,7 @@ sock.connect("/run/user/1000/wayland-0")  # UID vaihtelee
 ```
 ### 2 Sync
 
-```pythom
+```python
 import struct
 # object_id=1, opcode=0, length=12 (header 8 + payload 4)
 msg = struct.pack("IHHI", 1, 0, 12, 2)  
@@ -73,7 +73,7 @@ sock.send(msg)
 
 ### 3 Registy
 
-```pythom
+```python
 # object_id=1, opcode=1 (get_registry), new_id=3
 msg = struct.pack("IHHI", 1, 1, 12, 3)
 sock.send(msg)
@@ -81,7 +81,7 @@ sock.send(msg)
  
 ### 4 globaalit objectit
 
-```pythom
+```python
 def parse_global(payload):
     name = struct.unpack("I", payload[:4])[0]
     
