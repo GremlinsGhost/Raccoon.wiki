@@ -1,15 +1,22 @@
 ## Wayland
 
-Wayland on ikkunointi protokolla. Eli se määrittelee säännöt sil miten sovellukset (clients) piirtää sisältönsä ruudulle ja miten ne puhuu näyttöpalvelimen (compositor) kans. 
+
+(Tää projekti ei oo laittamas koko protokollaa omaan käyttöön vaan mä käytän vain niitä mitä tsrvitaan. Eli piirto ja ehkä näppäimmistö/hiiri systeemiä koitetaan saada. Jos siis ymmärsin oikein ni saattas olla jonkinlainen mahollisuus.)
+
+
+
+Wayland on ikkunointi protokolla. Eli se määrittelee säännöt sil miten sovellukset (clients) piirtää sisältönsä ruudulle ja miten ne puhuu näyttöpalvelimen (compositor) kans. Siit löytyy lisää infoo [omilta sivuiltaan](https://wayland.freedesktop.org/).
+Noita objekteja löytyy heijän sivuiltaan myös [tästä linkistä](https://wayland.freedesktop.org/docs/html/).
+
 
 
 #### Eli : 
 
-Client 
+Client:
 
 Raccoon. Piirtää ite ikkunan sisälöön
 
-Compositor (komposiitti)
+Compositor (komposiitti):
 
 Näyttöpalvelin joka kerää kaikkien clienttien puskurit (buffer), yhdistää ne ja näyttää ruudul. Hallitsee myös ikkunoitten sijoittelua, kokoa ja syötteitä.
 
@@ -44,6 +51,10 @@ WaylandCore/connection.py hoitaa tän täl hetkel (sry jos oon siirtän hehe)
  * `event_loop()` pyörittää viesti liikennet
 
 
-## Tälläi se data kulkee sii sillas
+Jotakuinkin 
+
+Yhteys > Sync > Regidtry > Globaalit Objrktit > bindaus > pinta > buffer js (shm) > Attach > Commit > event loop  
+
+
 
 
