@@ -43,6 +43,3 @@ WaylandCore/connection.py hoitaa tän täl hetkel (sry jos oon siirtän hehe)
 ## Tälläi se data kulkee sii sillas
 
 
-<img width="3000" height="4000" alt="20260907_012748" src="https://github.com/user-attachments/assets/53d42d74-179f-4281-b26d-ee048d81cb99" />
-
- 
