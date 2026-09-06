@@ -56,3 +56,4 @@ Yhteys> sync > registry > globaalit objectit > bindaus > pinta > puskuri (buffer
 
 
 
+ 
