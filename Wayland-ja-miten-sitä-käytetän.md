@@ -15,3 +15,29 @@ Compositor (komposiitti) = Näyttöpalvelin joka kerää kaikkien clienttien pus
 | wl_display | Yhteyden root node (juurisolmu) | `self.object[1] =;"wl_display` |
 | `wl_registry` | Hakemisto kaikista tarjotuista globaaleista objekteista (compositor, shm, seat, jne) | `_parse_global()` purkaa nää |
 | wl_compositor | luo pintoja (wl_surface) | `conn.compositor |
+
+(Jatka säätöö myöhemmin)
+
+### Pähkinän kuores kulkee siis
+
+1) Client avaa Unix socketin (/run/user/1000/wayland'0) ja lähettää binaariviestin(vaiko binääri o.o)
+
+2) Jokane viesti sisältää 
+ * `object_id` mille objektil viesti menee
+
+ * `opcode` mikä metodi kutsutaa
+
+ * `length` viestin pituus
+
+ * `payload` parametrit (esim uus id, koordinastit, fd)
+
+3) Compositor (komposiitti) vastaa eventeillä (esim `wl_regidtry.global`, `wl_displsy.sync`, `wl_surface.enter`)
+
+WaylandCore/connection.py hoitaa tän täl hetkel (sry jos oon siirtän hehe)
+
+ * `send()` paketoi viestit
+ * `_parse_events()` purkaa saapuvat eventit
+ * `event_loop()` pyörittää viesti liikennet
+
+
+ 
