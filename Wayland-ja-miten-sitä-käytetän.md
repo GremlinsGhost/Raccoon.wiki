@@ -53,7 +53,8 @@ WaylandCore/connection.py hoitaa tän täl hetkel (sry jos oon siirtän hehe)
 
 Jotakuinkin 
 
-Yhteys > Sync > Regidtry > Globaalit Objrktit > bindaus > pinta > buffer js (shm) > Attach > Commit > event loop  
+<img width="600" height="800" alt="20260907_012748" src="https://github.com/user-attachments/assets/6e60a0d2-79cd-45e8-bc35-905e861a121b" />
+
 
 
 
