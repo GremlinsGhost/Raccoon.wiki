@@ -1,5 +1,34 @@
 Syyskuu 2026
 
+Tavoite olis
+- Saada yhteys Waylandiin
+- Selvittää miten viestit muodostetaan ja mitä ne on
+- Koitettu saada jotain näkymään näytölle
+
+Tähän mennes räpellettyä
+- Yhdistetty Wayland socketiin
+- kokeiltu viestin headerin toimintaa
+- Lähetetty get_registry-pyyntö
+- Luettu registry.global-tapahtumia ja vähän mietitty debug systeemiä elämän helpottamiseen
+- Koitettu hahmottaa wl_compositorin ja wl_shm n merkitystä
+- Kokeilin ensimmäisiä buffer ja surface viestejä
+
+Mitä alan hahmottaa ja mitä uutta tarvitaa
+- Waylandissa kaikki tapahtuu objekteilla. Se on vähän ko laatikko järjestelmä.. 
+- Viestit sisältävät objektin IDn, opcoden ja pituuden
+- Registry kertoo mitä rajapintoja komposiittori tarjoaa.. ja tähän raccooniin tehään pikku kirjasto keräin
+- wl_compositor luo pintoja
+- wl_shm liittyy pikselidatan jakamiseen
+- Komentoja lähetetään socketin kautta ja tapahtumia luetaan takaisin
+
+Nyky tila
+- raccoon ei vielä näytä mitään. Mut lähellä voitas olla
+- pitää opetella wayland termejä ja toimintaa enempi 
+- 
+
+
+
+
 ## Wayland
 
 
