@@ -1,12 +1,15 @@
+Syyskuu 2026
+
 ## Wayland
 
 
-(Tää projekti ei oo laittamas koko protokollaa omaan käyttöön vaan mä käytän vain niitä mitä tarvitaan. Eli piirto ja ehkä näppäimmistö/hiiri systeemiä koitetaan saada. Jos siis ymmärsin oikein ni saattas olla jonkinlainen mahollisuus.)
+
+(Tää projekti ei oo laittamas koko protokollaa omaan käyttöön vaan mä käytän vain niitä mitä tarvitaan. Eli piirto ja ehkä näppäimmistö/hiiri systeemiä koitetaan saada. Jos siis ymmärsin oikein ni saattas olla jonkinlainen mahollisuus. Nää on harjottelu muistiinpanoja joten termit ja koodiesimerkit suurella todennäköisyydellä on virheellisiä)
 
 
 
 Wayland on ikkunointi protokolla. Eli se määrittelee säännöt sil miten sovellukset (clients) piirtää sisältönsä ruudulle ja miten ne puhuu näyttöpalvelimen (compositor) kans. Siit löytyy lisää infoo [omilta sivuiltaan](https://wayland.freedesktop.org/).
-Noita objekteja löytyy heijän sivuiltaan myös [tästä linkistä](https://wayland.freedesktop.org/docs/html/).
+Noita objekteja löytyy heijän sivuiltaan myös [tästä linkistä](https://wayland.freedesktop.org/docs/html/). 
 
 
 
@@ -27,7 +30,7 @@ Compositor (komposiitti): Näyttöpalvelin joka kerää kaikkien clienttien pusk
 
 ### Pähkinän kuores kulkee siis
 
-1 Client avaa Unix socketin (/run/user/1000/wayland'0) ja lähettää binaariviestin(vaiko binääri o.o)
+1 Client avaa Unix socketin (/run/user/1000/wayland'0) ja lähettää binaariviestin
 
 2 Jokane viesti sisältää 
  * `object_id` mille objektil viesti menee
