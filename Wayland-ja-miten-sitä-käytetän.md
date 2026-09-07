@@ -238,3 +238,24 @@ def commit(self):
     self.conn.send(self.id, 2)  # opcode 2 = commit
 
 ```
+
+### 10 Event Loop 
+
+```python
+def event_loop_once(self):
+    r, _, _ = select.select([self.sock], [], [], 0.01)
+    if r:
+        data = self.sock.recv(4096)
+        if data:
+            self._parse_events(data)
+            return True
+    return False
+
+def _parse_events(self, data):
+    offset = 0
+    while offset < len(data):
+        obj_id, opcode, length = struct.unpack("IHH", data[offset:offset+8])
+        payload = data[offset+8:offset+length]
+        # Käsittely (esim. registry-globalit, sync-done, buffer.release)
+        offset += length
+```
