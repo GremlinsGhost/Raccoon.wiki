@@ -75,10 +75,10 @@ class WaylandConnection:
 
 WaylandCore/connection.py
 
-
-```python
 testi.py
 
+
+```python
 
 conn.send(1, 0, struct.pack("I", 2))  # callback_id=2
 
