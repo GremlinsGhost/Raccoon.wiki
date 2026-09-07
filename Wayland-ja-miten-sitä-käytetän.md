@@ -56,45 +56,166 @@ Yhteys> sync > registry > globaalit objectit > bindaus > pinta > puskuri (buffer
 
 ### 1 Yhteys
 
+WaylandCore/connection.py
+
+
 ```pythom
-import socket
-sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-sock.connect("/run/user/1000/wayland-0")  # UID vaihtelee
+class WaylandConnection:
+    def __init__(self, socket_path="/run/user/1000/wayland-0"):
+        self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        self.sock.connect(socket_path)
+        self.objects = {1: "wl_display"}
+        self.registry = None
+        self.compositor = None
+        self.shm = None
+        self.seat = None
+        self.running = True
 ```
 ### 2 Sync
 
+WaylandCore/connection.py
+
+
 ```python
-import struct
-# object_id=1, opcode=0, length=12 (header 8 + payload 4)
-msg = struct.pack("IHHI", 1, 0, 12, 2)  
-sock.send(msg)
+# testi.py
+
+
+conn.send(1, 0, struct.pack("I", 2))  # callback_id=2
+
+```
+`Send()` pakeroi viestin
+
+
+WaylandCore/connection.py
+
+```
+
+def send(self, obj_id, opcode, payload=b""):
+    length = 8 + len(payload)
+    msg = struct.pack("IHH", obj_id, opcode, length) + payload
+    self.sock.send(msg)
+
 ```
 
 
 ### 3 Registy
 
+# testi.py
+
 ```python
-# object_id=1, opcode=1 (get_registry), new_id=3
-msg = struct.pack("IHHI", 1, 1, 12, 3)
-sock.send(msg)
+
+conn.send(1, 1, struct.pack("I", 3))  # new_id=3
 ```
+
  
 ### 4 globaalit objectit
+
+
+WaylandCore/connection.py
+
+```python
+def _parse_global(self, payload):
+    name = struct.unpack("I", payload[:4])[0]
+    
+  
+    interface_len = payload[4] 
+    interface = payload[5:5+interface_len].decode('utf-8')
+    
+    version_offset = 5 + interface_len + 1
+    while version_offset % 4 != 0:
+        version_offset += 1
+    version = struct.unpack("I", payload[version_offset:version_offset+4])[0]
+    
+    return name, interface, version
+```
+
+WaylandCore/registry_parser.py):
+
 
 ```python
 def parse_global(payload):
     name = struct.unpack("I", payload[:4])[0]
-    
-    # LUE 4 TAVUA (ei yhtä!)  
-    interface_len = struct.unpack("I", payload[4:8])[0]
+    interface_len = struct.unpack("I", payload[4:8])[0]   # ← 4 tavua
     interface = payload[8:8+interface_len].decode('utf-8')
-    
-    # Hypätään nullin yli ja padataan 4-tavuun
     offset = 8 + interface_len + 1
     while offset % 4 != 0:
         offset += 1
     version = struct.unpack("I", payload[offset:offset+4])[0]
-    
     return name, interface, version
-# Tulos: esim. (2, "wl_compositor", 4)
+```
+
+
+Binding (sidonta)
+
+
+WaylandCore/connection.py metodissa `_parse_events`
+
+```Python
+
+if interface == "wl_compositor":
+    self.compositor = name
+elif interface == "wl_shm":
+    self.shm = name
+elif interface == "wl_seat":
+    self.seat = name
+
+```
+
+Pinnan luonti (surface)
+
+WaylandCore/surface.py
+
+```Python
+class WaylandSurface:
+    def __init__(self, conn):
+        self.conn = conn
+        self.id = len(conn.objects) + 1
+        conn.objects[self.id] = "wl_surface"
+        
+        # wl_compositor.create_surface
+        msg = struct.pack("IHHI", conn.compositor, 0, 12, self.id)
+        conn.sock.send(msg)
+
+```
+Buffer ja SHM (jaettu muisti)
+
+
+WaylandCore/buffer.py
+
+
+Luodaan jaettu muisti, mmapataan se ja lähetetään fd SCM_RIGHTS:lla.
+
+```python
+class WaylandBuffer:
+    def __init__(self, conn, width, height):
+        self.conn = conn
+        self.width = width
+        self.height = height
+        self.stride = width * 4
+        self.size = self.stride * height
+        
+        self.shm_name = "/raccoon-shm"
+        self.fd = os.open(self.shm_name, os.O_CREAT | os.O_RDWR)
+        os.ftruncate(self.fd, self.size)
+        self.data = mmap.mmap(self.fd, self.size, mmap.MAP_SHARED,
+                              mmap.PROT_READ | mmap.PROT_WRITE)
+    
+    def create_wl_buffer(self):
+        shm_id = self.conn.shm
+        pool_id = len(self.conn.objects) + 1
+        buffer_id = pool_id + 1
+        
+        self.conn.objects[pool_id] = "wl_shm_pool"
+        self.conn.objects[buffer_id] = "wl_buffer"
+        
+        # 1) wl_shm.create_pool (fd lähetetään SCM_RIGHTS:lla)
+        msg = struct.pack("IHHII", shm_id, 0, 16, pool_id, self.size)
+        self.conn.sock.sendmsg([msg], [(socket.SOL_SOCKET, socket.SCM_RIGHTS, struct.pack('i', self.fd))])
+        
+        # 2) wl_shm_pool.create_buffer
+        msg = struct.pack("IHHIiii", pool_id, 0, 24, buffer_id, 0, self.width, self.height, self.stride)
+        self.conn.sock.send(msg)
+        
+        return buffer_id
+
 ```
