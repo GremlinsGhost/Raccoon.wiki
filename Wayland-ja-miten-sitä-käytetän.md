@@ -100,7 +100,7 @@ def send(self, obj_id, opcode, payload=b""):
 
 ### 3 Registy
 
-# testi.py
+testi.py
 
 ```python
 
@@ -217,5 +217,24 @@ class WaylandBuffer:
         self.conn.sock.send(msg)
         
         return buffer_id
+
+```
+
+### 8 Attach (puskurin liittäminen
+
+WaylandCore/surface.py
+
+```python
+def attach(self, buffer_id, x=0, y=0):
+    self.conn.send(self.id, 0, struct.pack("III", buffer_id, x, y))
+```
+
+### 9 Commit 
+
+WaylandCore/surface.py
+
+```python
+def commit(self):
+    self.conn.send(self.id, 2)  # opcode 2 = commit
 
 ```
