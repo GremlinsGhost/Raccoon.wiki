@@ -77,7 +77,7 @@ WaylandCore/connection.py
 
 
 ```python
-# testi.py
+testi.py
 
 
 conn.send(1, 0, struct.pack("I", 2))  # callback_id=2
@@ -145,7 +145,7 @@ def parse_global(payload):
 ```
 
 
-Binding (sidonta)
+### 5 Binding (sidonta)
 
 
 WaylandCore/connection.py metodissa `_parse_events`
@@ -161,7 +161,7 @@ elif interface == "wl_seat":
 
 ```
 
-Pinnan luonti (surface)
+### 6 Pinnan luonti (surface)
 
 WaylandCore/surface.py
 
@@ -177,7 +177,7 @@ class WaylandSurface:
         conn.sock.send(msg)
 
 ```
-Buffer ja SHM (jaettu muisti)
+### 7 Buffer ja SHM (jaettu muisti)
 
 
 WaylandCore/buffer.py
