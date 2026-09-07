@@ -129,7 +129,7 @@ def _parse_global(self, payload):
     return name, interface, version
 ```
 
-WaylandCore/registry_parser.py):
+WaylandCore/registry_parser.py:
 
 
 ```python
@@ -150,7 +150,7 @@ def parse_global(payload):
 
 WaylandCore/connection.py metodissa `_parse_events`
 
-```Python
+```python
 
 if interface == "wl_compositor":
     self.compositor = name
@@ -165,7 +165,7 @@ elif interface == "wl_seat":
 
 WaylandCore/surface.py
 
-```Python
+```python
 class WaylandSurface:
     def __init__(self, conn):
         self.conn = conn
