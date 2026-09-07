@@ -54,6 +54,10 @@ Laajemmin se menee näin
 Eli: 
 Yhteys> sync > registry > globaalit objectit > bindaus > pinta > puskuri (buffer) + shm > attach > commit > event loop
 
+
+(Nää on vielä hyvin kesken eräset ja varmasti muuttuu viä paljon, mut nyt muistiin et ehkä hahmotan ko palailen projektin pariin)
+
+
 ### 1 Yhteys
 
 WaylandCore/connection.py
@@ -130,7 +134,7 @@ def _parse_global(self, payload):
 ```
 
 WaylandCore/registry_parser.py:
-
+(Tän pitäs ol korjattu versio mut en oo ihan varma viä haha)
 
 ```python
 def parse_global(payload):
