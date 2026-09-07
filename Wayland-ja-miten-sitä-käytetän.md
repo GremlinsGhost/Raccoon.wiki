@@ -92,7 +92,7 @@ conn.send(1, 0, struct.pack("I", 2))  # callback_id=2
 
 WaylandCore/connection.py
 
-```
+```python
 
 def send(self, obj_id, opcode, payload=b""):
     length = 8 + len(payload)
