@@ -1,7 +1,7 @@
 ## Wayland
 
 
-(Tää projekti ei oo laittamas koko protokollaa omaan käyttöön vaan mä käytän vain niitä mitä tsrvitaan. Eli piirto ja ehkä näppäimmistö/hiiri systeemiä koitetaan saada. Jos siis ymmärsin oikein ni saattas olla jonkinlainen mahollisuus.)
+(Tää projekti ei oo laittamas koko protokollaa omaan käyttöön vaan mä käytän vain niitä mitä tarvitaan. Eli piirto ja ehkä näppäimmistö/hiiri systeemiä koitetaan saada. Jos siis ymmärsin oikein ni saattas olla jonkinlainen mahollisuus.)
 
 
 
@@ -59,7 +59,7 @@ Yhteys> sync > registry > globaalit objectit > bindaus > pinta > puskuri (buffer
 WaylandCore/connection.py
 
 
-```pythom
+```python
 class WaylandConnection:
     def __init__(self, socket_path="/run/user/1000/wayland-0"):
         self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
