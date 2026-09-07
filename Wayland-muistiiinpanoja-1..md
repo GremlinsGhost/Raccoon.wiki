@@ -53,7 +53,12 @@ Compositor (komposiitti): Näyttöpalvelin joka kerää kaikkien clienttien pusk
 |-----------|-----------|-----------|
 | `wl_display` | Yhteyden root node (juurisolmu) | `self.object[1] =;"wl_display` |
 | `wl_registry` | Hakemisto kaikista tarjotuista globaaleista objekteista (compositor, shm, seat, jne) | `_parse_global()` purkaa nää |
-| `wl_compositor` | luo pintoja (wl_surface) | `conn.compositor` |
+| `wl_compositor` | luo pintoja (wl_surface) | `conn.compositor` |  
+| `wl_surface` | Ikkunan piiro aludta. Siihe liitetää buffereit | WaylansSurface |
+| `wl_shm`| Jaetun muistin hallinta. Mahollistaa bufferien jakamisen clienttien ja komposiittien välillä ilman kopiointia | WaylandBuffer + mmap |
+| `wl_buffer` | varsinaine pikselidata. Liitetään pintaan | `create_wl_buffer`|
+| `wl_seat` | syöte(hiiri ja näppis) | `conn.seat`(ei käytet viälä) |
+| `xlg_surface/ xdq_toplevel` | ikkunan käyttäytymine (resize, close, maximize) | (puuttuu) |
 
 (Jatka säätöö myöhemmin)
 
